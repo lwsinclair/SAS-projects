@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-06-11T20:42:00Z",
+  "_captured_run_id": "r_019eb868cd4876f38f13b526c7c4a8fc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote health_raw (72 rows, 3 columns).",
+    "NOTE: Wrote ff_raw (12 rows, 6 columns).",
+    "NOTE: Wrote all (12 rows, 16 columns).",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

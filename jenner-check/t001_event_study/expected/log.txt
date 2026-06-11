@@ -1,0 +1,106 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: Option PAGESIZE changed to 80.
+NOTE: Option LINESIZE changed to 80.
+NOTE: DATA f
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: Read 60 rows from DATALINES.
+NOTE: Wrote f (60 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA firm
+
+
+NOTE: Read 60 rows from f.
+NOTE: Wrote firm (60 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset o has 1 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA event
+
+
+NOTE: Read 60 rows from firm.
+NOTE: Wrote event (10 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset ab has 1 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA save
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+NOTE: PROC PRINT data=
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+NOTE: DATA all
+
+
+NOTE: Read 1 rows from save.
+NOTE: Wrote all (1 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA f
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: Read 60 rows from DATALINES.
+NOTE: Wrote f (60 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA firm
+
+
+NOTE: Read 60 rows from f.
+NOTE: Wrote firm (60 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset o has 1 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA event
+
+
+NOTE: Read 60 rows from firm.
+NOTE: Wrote event (10 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset ab has 1 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA save
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+NOTE: PROC PRINT data=
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+NOTE: DATA all
+
+
+NOTE: Read 1 rows from all.
+NOTE: Read 2 rows from save.
+NOTE: Wrote all (2 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset ttest has 1 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC PRINT data=
+
+NOTE: PROC PRINT completed: 2 observations printed, 0 variables
+NOTE: PROC PRINT data=all
+
+NOTE: PROC PRINT completed: 2 observations printed, 10 variables

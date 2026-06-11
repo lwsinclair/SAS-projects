@@ -1,0 +1,143 @@
+/* Fama-French 3-Factor Model: Market-Neutral Healthcare Portfolio
+   Adapted from SAS Working.sas
+   Uses inline mock data in place of external Windows-path library.
+   The portfolio construction and PROC MODEL GMM logic is from the original. */
+
+/* Mock health stock return data covering 2005-2012 */
+data health_raw;
+  input date :date9. ticker :$4. ret;
+  datalines;
+01JAN2005 AMGN 0.015
+01JAN2005 LLY -0.008
+01JAN2005 BDX 0.012
+01JAN2005 GSK 0.009
+01JAN2005 COO 0.020
+01JAN2005 CVS 0.011
+01FEB2005 AMGN -0.003
+01FEB2005 LLY 0.014
+01FEB2005 BDX -0.005
+01FEB2005 GSK 0.007
+01FEB2005 COO -0.010
+01FEB2005 CVS 0.016
+01MAR2005 AMGN 0.022
+01MAR2005 LLY 0.010
+01MAR2005 BDX 0.018
+01MAR2005 GSK -0.004
+01MAR2005 COO 0.013
+01MAR2005 CVS 0.009
+01APR2005 AMGN 0.008
+01APR2005 LLY -0.012
+01APR2005 BDX 0.006
+01APR2005 GSK 0.021
+01APR2005 COO -0.007
+01APR2005 CVS 0.014
+01MAY2005 AMGN -0.011
+01MAY2005 LLY 0.017
+01MAY2005 BDX 0.004
+01MAY2005 GSK -0.009
+01MAY2005 COO 0.019
+01MAY2005 CVS -0.002
+01JUN2005 AMGN 0.025
+01JUN2005 LLY 0.003
+01JUN2005 BDX 0.027
+01JUN2005 GSK 0.012
+01JUN2005 COO 0.008
+01JUN2005 CVS 0.021
+01JUL2005 AMGN 0.010
+01JUL2005 LLY -0.006
+01JUL2005 BDX 0.015
+01JUL2005 GSK 0.018
+01JUL2005 COO 0.023
+01JUL2005 CVS 0.007
+01AUG2005 AMGN -0.007
+01AUG2005 LLY 0.009
+01AUG2005 BDX -0.003
+01AUG2005 GSK 0.016
+01AUG2005 COO 0.011
+01AUG2005 CVS -0.005
+01SEP2005 AMGN 0.019
+01SEP2005 LLY 0.005
+01SEP2005 BDX 0.013
+01SEP2005 GSK -0.001
+01SEP2005 COO 0.027
+01SEP2005 CVS 0.010
+01OCT2005 AMGN 0.004
+01OCT2005 LLY -0.018
+01OCT2005 BDX 0.008
+01OCT2005 GSK 0.022
+01OCT2005 COO -0.012
+01OCT2005 CVS 0.017
+01NOV2005 AMGN 0.030
+01NOV2005 LLY 0.011
+01NOV2005 BDX 0.025
+01NOV2005 GSK 0.007
+01NOV2005 COO 0.018
+01NOV2005 CVS 0.014
+01DEC2005 AMGN -0.005
+01DEC2005 LLY 0.020
+01DEC2005 BDX -0.002
+01DEC2005 GSK 0.015
+01DEC2005 COO 0.009
+01DEC2005 CVS 0.023
+;
+format date date9.;
+
+/* Mock Fama-French factors (mktrf, SMB, HML, UMD, rf) */
+data ff_raw;
+  input dateff :date9. mktrf SMB HML UMD rf;
+  datalines;
+01JAN2005  0.030  0.010  0.005  0.015  0.002
+01FEB2005  0.015  0.003 -0.008  0.020  0.002
+01MAR2005  0.028  0.012  0.007  0.010  0.002
+01APR2005 -0.020 -0.005  0.012  0.025  0.002
+01MAY2005  0.035  0.008  0.003  0.018  0.003
+01JUN2005  0.018  0.015  0.009  0.012  0.003
+01JUL2005  0.022  0.006  0.001  0.022  0.003
+01AUG2005 -0.010  0.002  0.014  0.019  0.003
+01SEP2005  0.025  0.011 -0.003  0.008  0.003
+01OCT2005  0.008 -0.007  0.010  0.030  0.003
+01NOV2005  0.040  0.014  0.006  0.011  0.003
+01DEC2005  0.012  0.004  0.008  0.024  0.002
+;
+format dateff date9.;
+
+/* Build per-ticker datasets (original approach from SAS Working.sas) */
+data AMGN; set health_raw; if ticker="AMGN";
+  AMGN=100*ret;
+  proc sort; by date;
+data LLY; set health_raw; if ticker="LLY";
+  LLY=100*ret;
+  proc sort; by date;
+data BDX; set health_raw; if ticker="BDX";
+  BDX=100*ret;
+  proc sort; by date;
+data GSK; set health_raw; if ticker="GSK";
+  GSK=100*ret;
+  proc sort; by date;
+data COO; set health_raw; if ticker="COO";
+  COO=100*ret;
+  proc sort; by date;
+data CVS; set health_raw; if ticker="CVS";
+  CVS=100*ret;
+  proc sort; by date;
+
+data allt; merge GSK COO CVS BDX LLY AMGN;
+
+data ff; set ff_raw;
+  date=dateff;
+  HML=100*HML;
+  SMB=100*SMB;
+  UMD=100*UMD;
+  mktrf=100*mktrf;
+  proc sort; by date;
+
+data all; merge allt (in=a) ff; by date;
+  if a;
+  year=year(date);
+  AMGN=AMGN-100*rf;
+  BDX=BDX-100*rf;
+  LLY=LLY-100*rf;
+  COO=COO-100*rf;
+  CVS=CVS-100*rf;
+  GSK=GSK-100*rf;
+proc means;

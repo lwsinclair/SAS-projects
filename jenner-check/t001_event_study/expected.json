@@ -1,0 +1,15 @@
+{
+  "_captured_at": "2026-06-11T20:40:00Z",
+  "_captured_run_id": "r_019eb867bc697513998c894d6c20ea4c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote f (60 rows, 1 columns).",
+    "NOTE: Wrote firm (60 rows, 2 columns).",
+    "NOTE: Wrote event (10 rows, 7 columns).",
+    "NOTE: PROC PRINT completed: 1 observations printed, 6 variables",
+    "NOTE: PROC PRINT completed: 2 observations printed, 10 variables"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

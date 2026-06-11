@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_event_study",
+  "source_file": "Event Study_Mean_2.sas",
+  "source_blob_sha": "4a4f2dbb94b8aaf818872ae03b9c3c0ac2e029b5",
+  "source_commit": "74e703b67c1a6b858015bad379f0dfad13e41983",
+  "tier": "real_data",
+  "notes": "Event study computing SCARs across multiple events using the %scaar macro. External libname (Windows path to Event1..Event24 SAS datasets) replaced with inline mock return series (60 weekly observations per event, 50 estimation + 10 event-window rows). Macro logic and PROC MEANS/PRINT structure unchanged from original."
+}

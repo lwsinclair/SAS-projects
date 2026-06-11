@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_fama_french",
+  "source_file": "SAS Working.sas",
+  "source_blob_sha": "58f2506886340d9ea46861f8a84de2146ba15107",
+  "source_commit": "74e703b67c1a6b858015bad379f0dfad13e41983",
+  "tier": "real_data",
+  "notes": "Fama-French 3-factor model on a healthcare portfolio (AMGN, LLY, BDX, GSK, COO, CVS). External Windows-path libname to health stock + FF factor data replaced with inline DATALINES mock data (12 monthly observations, 2005). Per-ticker DATA steps, MERGE, and PROC MEANS from original are unchanged."
+}
